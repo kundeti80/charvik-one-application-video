@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IDisp;src:local("Inter Display Bold"),local("InterDisplay-Bold");font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000d2d;font-family:"Inter","Inter Display",sans-serif;color:#eaf2ff}
+#fx{position:absolute;inset:0}
+.layer{position:absolute;inset:0;opacity:0}
+.disp{font-family:"Inter Display","Inter",sans-serif}
+.grad{background:linear-gradient(100deg,#ffffff 0%,#bfe3ff 45%,#4fb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font-size:22px;letter-spacing:.42em;text-transform:uppercase;color:#7cc8ff;font-weight:600}
+.headline{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:-.025em}
+/* logo */
+.logo{display:flex;align-items:center;gap:34px}
+.mark{width:150px;height:150px;position:relative}
+.wordmark{font-weight:800;letter-spacing:-.03em;line-height:.9}
+.wordmark span{font-weight:300;color:#7cc8ff}
+/* photo */
+#photo{position:absolute;left:40px;bottom:0;height:1000px;width:1000px;
+  background:url(kishore.png) center/cover;
+  -webkit-mask-image:radial-gradient(ellipse 52% 62% at 50% 55%,#000 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse 52% 62% at 50% 55%,#000 58%,transparent 100%)}
+.lower{position:absolute;padding:18px 30px 18px 26px;border-left:4px solid #2fa8ff;
+  background:linear-gradient(90deg,rgba(10,40,100,.85),rgba(10,40,100,0));}
+.lower b{display:block;font-size:40px;font-weight:700;letter-spacing:.02em}
+.lower i{font-style:normal;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:#7cc8ff}
+/* glass */
+.glass{background:linear-gradient(160deg,rgba(30,70,150,.35),rgba(8,24,64,.55));border:1px solid rgba(120,190,255,.22);
+  box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:22px}
+/* dashboard */
+#dash{position:absolute;left:170px;top:95px;width:1580px;height:890px;padding:0;overflow:hidden}
+#topbar{height:70px;display:flex;align-items:center;padding:0 28px;gap:18px;border-bottom:1px solid rgba(120,190,255,.15)}
+#topbar .t{font-size:22px;font-weight:700}
+#topbar .t span{color:#7cc8ff;font-weight:400}
+.pill{padding:8px 16px;border-radius:999px;font-size:16px;font-weight:600;display:inline-flex;gap:10px;align-items:center}
+.ok{background:rgba(40,220,150,.12);color:#5ff0b2;border:1px solid rgba(95,240,178,.35)}
+.dot{width:10px;height:10px;border-radius:50%;background:#5ff0b2;box-shadow:0 0 12px #5ff0b2}
+#side{position:absolute;left:0;top:70px;bottom:0;width:390px;padding:22px 16px;border-right:1px solid rgba(120,190,255,.12)}
+.mi{height:76px;display:flex;align-items:center;gap:16px;padding:0 18px;border-radius:14px;font-size:20px;white-space:nowrap;font-weight:500;color:#9db6dc;position:relative;margin-bottom:6px}
+.mi .ic{width:38px;height:38px;border-radius:10px;background:rgba(80,160,255,.12);display:grid;place-items:center;font-size:19px;color:#7cc8ff;font-weight:700}
+.mi.on{color:#fff;background:linear-gradient(90deg,rgba(47,168,255,.32),rgba(47,168,255,.04));box-shadow:inset 3px 0 0 #2fa8ff}
+.mi.on .ic{background:#2fa8ff;color:#001233;box-shadow:0 0 22px rgba(47,168,255,.8)}
+.mi .chk{margin-left:auto;color:#5ff0b2;font-size:18px;opacity:0}
+#main{position:absolute;left:390px;top:70px;right:0;bottom:0;padding:34px 44px}
+.wid{position:absolute;left:44px;right:44px;top:34px;bottom:34px;opacity:0}
+.wtitle{font-size:46px;font-weight:700;letter-spacing:-.02em}
+.wsub{font-size:20px;color:#8fb0de;margin-top:8px;margin-bottom:34px}
+.card{background:rgba(20,50,110,.45);border:1px solid rgba(120,190,255,.18);border-radius:16px;padding:20px 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bar{height:8px;border-radius:8px;background:rgba(120,190,255,.15);overflow:hidden;margin-top:14px}
+.bar>div{height:100%;background:linear-gradient(90deg,#2fa8ff,#5ff0b2);width:0}
+.lbl{font-size:15px;color:#8fb0de;letter-spacing:.08em;text-transform:uppercase}
+.big{font-size:30px;font-weight:700;margin-top:6px}
+.green{color:#5ff0b2}.red{color:#ff5d6c}.amber{color:#ffc35d}
+.step{display:flex;align-items:center;gap:18px;font-size:23px;padding:16px 0;border-bottom:1px solid rgba(120,190,255,.1);opacity:.25}
+.step .b{width:34px;height:34px;border-radius:50%;border:2px solid #2fa8ff;display:grid;place-items:center;font-size:17px;color:#2fa8ff;flex:none}
+.step.done .b{background:#2fa8ff;color:#001233}
+.step .tm{margin-left:auto;font-size:17px;color:#7cc8ff;font-family:"DejaVu Sans Mono",monospace}
+/* presenter pip */
+#pip{position:absolute;left:44px;bottom:40px;display:flex;align-items:center;gap:18px;opacity:0;padding-right:30px;border-radius:999px;background:linear-gradient(90deg,rgba(0,10,36,.0),rgba(0,10,36,.85) 30%,rgba(0,10,36,.85))}
+#pip .av{width:150px;height:150px;border-radius:50%;background:url(kishore.png) 50% 28%/210% auto;border:3px solid #2fa8ff;box-shadow:0 0 0 6px rgba(47,168,255,.18),0 0 40px rgba(47,168,255,.6)}
+#pip .nm{font-size:28px;font-weight:700}
+#pip .rl{font-size:16px;letter-spacing:.25em;color:#7cc8ff;text-transform:uppercase;margin-top:4px}
+#pip .live{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;letter-spacing:.2em;color:#ff7d89}
+#pip .live:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 10px #ff4d5e}
+/* foundation */
+.layerbar{position:absolute;left:460px;width:1000px;height:84px;border-radius:16px;display:flex;align-items:center;padding:0 34px;gap:22px;font-size:30px;font-weight:700;
+  background:linear-gradient(90deg,rgba(30,80,170,.55),rgba(10,30,80,.4));border:1px solid rgba(120,190,255,.25);opacity:.15}
+.layerbar .ix{font-size:16px;color:#7cc8ff;letter-spacing:.3em;font-weight:600;width:60px}
+.layerbar .st{margin-left:auto;font-size:16px;letter-spacing:.2em;color:#5ff0b2;font-weight:600}
+.verb{position:absolute;font-size:40px;font-weight:700;letter-spacing:.02em;opacity:0}
+.verb small{display:block;font-size:15px;letter-spacing:.32em;color:#7cc8ff;font-weight:600;margin-bottom:6px}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#bfe6ff,#2fa8ff 40%,transparent 75%);opacity:0;mix-blend-mode:screen}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+#bars{position:absolute;inset:0;pointer-events:none}
+</style></head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+
+<!-- S1 -->
+<div class="layer" id="s1">
+  <div class="headline disp" id="h1a" style="top:410px;font-size:108px"><span class="grad">Your infrastructure never sleeps.</span></div>
+  <div class="headline disp" id="h1b" style="top:560px;font-size:64px;font-weight:500;color:#b9d4f5">Neither should your resilience.</div>
+</div>
+
+<!-- S2 -->
+<div class="layer" id="s2">
+  <div id="photo"></div>
+  <div class="lower" id="low2" style="left:120px;bottom:120px"><i>Presented by</i><b>Kishore</b></div>
+  <div id="s2r" style="position:absolute;left:1000px;top:330px">
+    <div class="kick" id="pres">Introducing</div>
+    <div class="logo" id="logo2" style="margin-top:34px">
+      <div class="mark" id="mark2"></div>
+      <div class="wordmark disp" style="font-size:132px"><span style="color:#fff;font-weight:800">Charvik</span> <span>One</span></div>
+    </div>
+    <div id="tag2" style="margin-top:30px;font-size:30px;color:#9fc0ea;letter-spacing:.02em">The resilience command center for modern IT.</div>
+  </div>
+</div>
+
+<!-- S3 Aria -->
+<div class="layer" id="s3">
+  <div style="position:absolute;left:0;right:0;top:70px;text-align:center">
+    <div class="kick">AI Intelligence Engine</div>
+    <div class="disp grad" style="font-size:120px;font-weight:800;letter-spacing:.12em;margin-top:10px" id="ariaT">ARIA</div>
+  </div>
+  <div class="verb" id="v1" style="left:250px;top:330px"><small>01</small>Analyze</div>
+  <div class="verb" id="v2" style="right:250px;top:330px;text-align:right"><small>02</small>Recommend</div>
+  <div class="verb" id="v3" style="left:250px;top:700px"><small>03</small>Automate</div>
+  <div class="verb" id="v4" style="right:250px;top:700px;text-align:right"><small>04</small>Orchestrate</div>
+  <div id="ariaLog" style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-size:20px;color:#7cc8ff;letter-spacing:.04em"></div>
+</div>
+
+<!-- S4 Dashboard -->
+<div class="layer" id="s4">
+  <div id="dash" class="glass">
+    <div id="topbar">
+      <div class="mark" id="markSm" style="width:40px;height:40px"></div>
+      <div class="t">Charvik One <span>· Resilience Command Center</span></div>
+      <div style="margin-left:auto" class="pill ok"><span class="dot"></span>All systems operational</div>
+      <div class="pill" style="background:rgba(47,168,255,.12);color:#9fd6ff;border:1px solid rgba(47,168,255,.35)">✦ Aria active</div>
+      <div id="clock" style="font-family:'DejaVu Sans Mono',monospace;font-size:18px;color:#8fb0de;margin-left:8px">09:41:00</div>
+    </div>
+    <div id="side"></div>
+    <div id="main">
+      <!-- W1 -->
+      <div class="wid" id="w0">
+        <div class="wtitle">Cloud Resilience</div><div class="wsub">Multi-cloud posture across every region, scored live by Aria</div>
+        <div class="grid3" id="regions"></div>
+      </div>
+      <!-- W2 -->
+      <div class="wid" id="w1">
+        <div class="wtitle">Disaster Recovery</div><div class="wsub">Continuous replication from primary to recovery site</div>
+        <div style="display:flex;gap:40px;align-items:center">
+          <svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" stroke="rgba(120,190,255,.15)" stroke-width="18" fill="none"/>
+            <circle id="g1" cx="150" cy="150" r="120" stroke="url(#gg)" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="754" stroke-dashoffset="754"/>
+            <defs><linearGradient id="gg"><stop offset="0" stop-color="#2fa8ff"/><stop offset="1" stop-color="#5ff0b2"/></linearGradient></defs>
+            <text x="150" y="140" text-anchor="middle" fill="#8fb0de" font-size="20" letter-spacing="4">RPO</text>
+            <text x="150" y="190" text-anchor="middle" fill="#fff" font-size="52" font-weight="700">&lt; 30s</text></svg>
+          <svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" stroke="rgba(120,190,255,.15)" stroke-width="18" fill="none"/>
+            <circle id="g2" cx="150" cy="150" r="120" stroke="url(#gg)" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="754" stroke-dashoffset="754"/>
+            <text x="150" y="140" text-anchor="middle" fill="#8fb0de" font-size="20" letter-spacing="4">RTO</text>
+            <text x="150" y="190" text-anchor="middle" fill="#fff" font-size="52" font-weight="700">&lt; 5m</text></svg>
+          <div class="card" style="flex:1">
+            <div class="lbl">Replication stream</div>
+            <div class="big">Primary DC → DR Site</div>
+            <div class="bar" style="height:12px"><div id="rep"></div></div>
+            <div style="margin-top:16px;font-size:19px" class="green">● In sync · verified by Aria</div>
+          </div>
+        </div>
+      </div>
+      <!-- W3 -->
+      <div class="wid" id="w2">
+        <div class="wtitle">Business Continuity</div><div class="wsub">Critical business services protected by living continuity plans</div>
+        <div id="bcList"></div>
+      </div>
+      <!-- W4 -->
+      <div class="wid" id="w3">
+        <div class="wtitle">Major Incident Management</div><div class="wsub">From thousands of alerts to one coordinated response</div>
+        <div id="mimList"></div>
+      </div>
+      <!-- W5 -->
+      <div class="wid" id="w4">
+        <div class="wtitle">Controlled Self-Healing</div><div class="wsub">Autonomous remediation, governed by policy and human approval</div>
+        <div style="display:flex;gap:30px">
+          <svg id="heal" width="640" height="420" viewBox="0 0 640 420"></svg>
+          <div style="flex:1" id="healSteps"></div>
+        </div>
+      </div>
+      <!-- W6 -->
+      <div class="wid" id="w5">
+        <div class="wtitle">Recovery Orchestration</div><div class="wsub">One-click, dependency-aware runbooks executed end to end</div>
+        <div id="pipe" style="display:flex;gap:16px;margin-top:40px"></div>
+        <div class="card" style="margin-top:44px;display:flex;align-items:center;gap:20px">
+          <div class="lbl">Runbook</div><div style="font-size:22px;font-weight:600">Payments platform · full-stack recovery</div>
+          <div id="pipePct" style="margin-left:auto;font-size:34px;font-weight:800" class="green">0%</div>
+        </div>
+      </div>
+      <!-- W7 -->
+      <div class="wid" id="w6">
+        <div class="wtitle">DR Simulation</div><div class="wsub">Rehearse failover safely, with zero production disruption</div>
+        <div style="display:flex;gap:50px;align-items:center">
+          <svg width="380" height="380" viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" stroke="rgba(120,190,255,.15)" stroke-width="14" fill="none"/>
+            <circle id="g3" cx="150" cy="150" r="120" stroke="url(#gg)" stroke-width="14" fill="none" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="754" stroke-dashoffset="754"/>
+            <text id="simPct" x="150" y="165" text-anchor="middle" fill="#fff" font-size="64" font-weight="800">0%</text></svg>
+          <div style="flex:1;display:grid;gap:18px" id="simStats"></div>
+        </div>
+      </div>
+      <!-- W8 -->
+      <div class="wid" id="w7">
+        <div class="wtitle">Business Impact Analysis</div><div class="wsub">Know exactly what is at stake, before it is at risk</div>
+        <div id="bia"></div>
+      </div>
+    </div>
+  </div>
+  <svg id="cur" width="44" height="44" viewBox="0 0 24 24" style="position:absolute;left:0;top:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#001233" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  <div id="rip" style="position:absolute;width:80px;height:80px;border-radius:50%;border:3px solid #46d4ff;opacity:0"></div>
+  <div id="pip"><div class="av"></div><div><div class="nm">Kishore</div><div class="rl">Live walkthrough</div><div class="live">LIVE DEMO</div></div></div>
+</div>
+
+<!-- S5 Unified -->
+<div class="layer" id="s5">
+  <div style="position:absolute;left:0;right:0;top:90px;text-align:center">
+    <div class="kick">One platform · every module</div>
+    <div class="disp" style="font-size:78px;font-weight:800;margin-top:12px" ><span class="grad">Unified at the core.</span></div>
+  </div>
+  <div id="mods5" style="position:absolute;left:160px;right:160px;top:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px"></div>
+  <div class="layerbar" id="lb0" style="top:520px"><span class="ix">01</span>Unified Database<span class="st">CONNECTED</span></div>
+  <div class="layerbar" id="lb1" style="top:620px"><span class="ix">02</span>Unified API<span class="st">CONNECTED</span></div>
+  <div class="layerbar" id="lb2" style="top:720px"><span class="ix">03</span>Workflow Engine<span class="st">CONNECTED</span></div>
+  <div class="layerbar" id="lb3" style="top:820px"><span class="ix">04</span>Audit Logs<span class="st">IMMUTABLE</span></div>
+</div>
+
+<!-- S6 Finale -->
+<div class="layer" id="s6">
+  <div id="fin" style="position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center">
+    <div class="logo">
+      <div class="mark" id="mark6" style="width:190px;height:190px"></div>
+      <div class="wordmark disp" style="font-size:170px"><span style="color:#fff;font-weight:800">Charvik</span> <span>One</span></div>
+    </div>
+  </div>
+  <div class="headline disp" id="t6a" style="top:520px;font-size:66px"><span class="grad">Total control.</span></div>
+  <div class="headline disp" id="t6b" style="top:610px;font-size:66px"><span style="color:#fff">Unbreakable confidence.</span></div>
+  <div id="cta" style="position:absolute;left:0;right:0;top:770px;display:flex;justify-content:center;align-items:center;gap:40px">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="width:110px;height:110px;border-radius:50%;background:url(kishore.png) 50% 28%/210% auto;border:3px solid #2fa8ff;box-shadow:0 0 30px rgba(47,168,255,.6)"></div>
+      <div><div style="font-size:16px;letter-spacing:.3em;color:#7cc8ff">PRESENTED BY</div><div style="font-size:34px;font-weight:700">Kishore</div></div>
+    </div>
+    <div style="width:1px;height:80px;background:rgba(120,190,255,.35)"></div>
+    <div style="padding:24px 46px;border-radius:999px;font-size:28px;font-weight:700;background:linear-gradient(90deg,#2fa8ff,#46d4ff);color:#001233;box-shadow:0 0 50px rgba(47,168,255,.55)">Book your live demo →</div>
+  </div>
+</div>
+
+<div id="flash"></div>
+<div id="vign"></div>
+<canvas id="bars" width="1920" height="1080"></canvas>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const win=(t,a,b,fi=.4,fo=.4)=>Math.min(eo(lin(t,a,a+fi)),1-eio(lin(t,b-fo,b)));
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry(42);
+
+/* ---------- logo mark (svg) ---------- */
+function markSVG(id){return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+<defs><linearGradient id="mg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#1f7bff"/></linearGradient>
+<filter id="gl${id}"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#gl${id})">
+<polygon id="hx${id}" points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="url(#mg${id})" stroke-width="5" stroke-linejoin="round" stroke-dasharray="276" stroke-dashoffset="0"/>
+<path id="cc${id}" d="M66 34 A22 22 0 1 0 66 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="110" stroke-dashoffset="0"/>
+<circle id="cd${id}" cx="66" cy="50" r="6" fill="#46d4ff"/></g></svg>`}
+['mark2','mark6','markSm'].forEach(m=>$(m).innerHTML=markSVG(m));
+function markAnim(id,p){ // p 0..1 draw-on
+  $('hx'+id).setAttribute('stroke-dashoffset',276*(1-eio(clamp(p*1.4))));
+  $('cc'+id).setAttribute('stroke-dashoffset',110*(1-eo(clamp(p*1.6-.4))));
+  $('cd'+id).setAttribute('opacity',clamp(p*3-2));
+}
+
+/* ---------- build dashboard ---------- */
+const MODS=[["Cloud Resilience","☁"],["Disaster Recovery","⟲"],["Business Continuity","◈"],["Major Incident Mgmt","⚑"],["Controlled Self-Healing","✚"],["Recovery Orchestration","⇶"],["DR Simulation","◎"],["Business Impact Analysis","▤"]];
+const MT=[16.37,17.83,19.57,21.25,23.06,24.68,26.46,28.17,30.35];
+$('side').innerHTML=MODS.map((m,i)=>`<div class="mi" id="mi${i}"><div class="ic">${m[1]}</div>${m[0]}<span class="chk" id="ck${i}">✓</span></div>`).join('');
+const REG=[["AWS","us-east-1",12],["AWS","eu-west-1",18],["Azure","Central India",9],["Azure","West Europe",21],["GCP","asia-south1",11],["GCP","us-central1",15]];
+$('regions').innerHTML=REG.map((r,i)=>`<div class="card"><div class="lbl">${r[0]}</div><div class="big">${r[1]}</div>
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:17px"><span class="green">● Healthy</span><span style="color:#8fb0de">${r[2]} ms</span></div>
+<div class="bar"><div id="rb${i}"></div></div></div>`).join('')+
+`<div class="card" style="grid-column:span 3;display:flex;align-items:center;gap:24px"><div class="lbl">Resilience score</div><div id="rscore" class="big green" style="margin:0;font-size:40px">0</div><div style="color:#8fb0de;font-size:18px">6 regions · 3 clouds · failover paths verified</div></div>`;
+const BC=["Payments & Settlements","Core Banking Ledger","Customer Portal","ERP & Supply Chain","Contact Center"];
+$('bcList').innerHTML=BC.map((b,i)=>`<div class="step" id="bc${i}"><div class="b">✓</div>${b}<span class="tm">Plan active · Tier ${i<2?1:2}</span></div>`).join('');
+const MIM=[["P1 detected · payment latency spike","09:41:02"],["Aria correlated 1,284 alerts → 1 incident","09:41:04"],["Root cause identified · DB connection pool","09:41:09"],["War room assembled · stakeholders notified","09:41:12"],["Service restored","09:44:37"]];
+$('mimList').innerHTML=MIM.map((m,i)=>`<div class="step" id="mm${i}"><div class="b">${i+1}</div>${m[0]}<span class="tm">${m[1]}</span></div>`).join('');
+const HS=["Anomaly detected · pod-payments-3","Remediation proposed by Aria","Policy guardrails ✓ · approved","Executed · service healthy"];
+$('healSteps').innerHTML=HS.map((m,i)=>`<div class="step" id="hs${i}" style="font-size:21px"><div class="b">${i+1}</div>${m}</div>`).join('');
+const PIPE=["Isolate","Failover DB","Restore Apps","Validate","Reopen Traffic"];
+$('pipe').innerHTML=PIPE.map((p,i)=>`<div class="card" id="pp${i}" style="flex:1;text-align:center;padding:26px 10px"><div class="lbl">Step ${i+1}</div><div style="font-size:22px;font-weight:700;margin-top:8px">${p}</div><div class="bar"><div id="pb${i}"></div></div></div>`).join('');
+const SIM=[["Failover time","3m 42s"],["Data loss","0 transactions"],["Services validated","148 / 148"],["Result","PASSED ✓"]];
+$('simStats').innerHTML=SIM.map((s,i)=>`<div class="card" id="ss${i}" style="display:flex;justify-content:space-between;align-items:center;opacity:0"><span class="lbl">${s[0]}</span><span style="font-size:28px;font-weight:700" class="${i==3?'green':''}">${s[1]}</span></div>`).join('');
+const BIA=[["Payments",96,"$2.4M / hr","red"],["Core Banking",84,"$1.9M / hr","red"],["Customer Portal",58,"$820K / hr","amber"],["ERP",41,"$410K / hr","amber"],["Internal Tools",14,"$35K / hr","green"]];
+$('bia').innerHTML=BIA.map((b,i)=>`<div style="display:flex;align-items:center;gap:22px;margin-bottom:22px"><div style="width:220px;font-size:22px;font-weight:600">${b[0]}</div>
+<div style="flex:1;height:34px;background:rgba(120,190,255,.1);border-radius:8px;overflow:hidden"><div id="bb${i}" style="height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#2fa8ff,${b[3]=='red'?'#ff5d6c':b[3]=='amber'?'#ffc35d':'#5ff0b2'})"></div></div>
+<div style="width:170px;text-align:right;font-size:20px;font-family:'DejaVu Sans Mono',monospace" class="${b[3]}">${b[2]}</div></div>`).join('');
+$('mods5').innerHTML=MODS.map((m,i)=>`<div class="pill" id="m5${i}" style="font-size:22px;padding:14px 24px;background:rgba(47,168,255,.12);border:1px solid rgba(47,168,255,.4);color:#dff1ff">${m[1]}&nbsp; ${m[0].replace('Mgmt','Management')}</div>`).join('');
+
+/* ---------- self-healing graph ---------- */
+const HN=[[110,90],[320,60],[530,110],[180,300],[420,320],[300,190]];
+const HE=[[0,5],[1,5],[2,5],[3,5],[4,5],[0,1],[1,2],[3,4]];
+function drawHeal(t){
+  const a=MT[4]; const bad=t>a+.15&&t<a+1.25;
+  let s='';
+  HE.forEach(e=>{const p=HN[e[0]],q=HN[e[1]];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="rgba(120,190,255,.35)" stroke-width="2"/>`});
+  HN.forEach((n,i)=>{let c='#2fa8ff',r=26;
+    if(i==4){ if(bad){c='#ff5d6c';r=26+4*Math.sin(t*20)} else if(t>=a+1.25){c='#5ff0b2'} }
+    if(i==5)c='#46d4ff';
+    s+=`<circle cx="${n[0]}" cy="${n[1]}" r="${r+14}" fill="${c}" opacity=".15"/><circle cx="${n[0]}" cy="${n[1]}" r="${r}" fill="${c}" opacity=".9"/>`;
+    s+=`<text x="${n[0]}" y="${n[1]+58}" fill="#8fb0de" font-size="15" text-anchor="middle">${['api-gw','auth','ledger','cache','pod-payments-3','aria-core'][i]}</text>`});
+  if(t>a+.7&&t<a+1.5){const p=lin(t,a+.7,a+1.25);const x=300+(420-300)*p,y=190+(320-190)*p;s+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff"/>`}
+  $('heal').innerHTML=s;
+}
+
+/* ---------- canvas fx ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');
+const P=[...Array(140)].map(()=>({x:R()*1920,y:R()*1080,vx:(R()-.5)*14,vy:(R()-.5)*10,r:R()*1.8+.6}));
+// globe points (fibonacci)
+const GP=[];const NG=1400;for(let i=0;i<NG;i++){const y=1-2*(i+.5)/NG,r=Math.sqrt(1-y*y),th=i*2.399963;GP.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+// "land" mask via pseudo-noise so it looks like continents
+function land(p){const [x,y,z]=p;return Math.sin(x*3.1+1)*Math.cos(y*2.7)+Math.sin(z*3.7+y*1.3)*.8+Math.cos(x*5.3-z*2.1)*.35>.25}
+const GL=GP.filter(land);
+const HUBS=[...Array(16)].map(()=>GL[Math.floor(R()*GL.length)]);
+const ARCS=[...Array(22)].map(()=>[Math.floor(R()*16),Math.floor(R()*16),R()*3]);
+function rotY(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]}
+function rotX(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]}
+function slerp(a,b,u){const d=Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1));if(d<1e-4)return a;const s=Math.sin(d),k1=Math.sin((1-u)*d)/s,k2=Math.sin(u*d)/s;return[a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2]}
+
+function drawGlobe(t,alpha,cxp,cyp,rad){
+  if(alpha<=0)return;
+  const ry=t*.18+2.2,rx=-.35;
+  cx.save();cx.globalAlpha=alpha;
+  // atmosphere
+  const g=cx.createRadialGradient(cxp,cyp,rad*.85,cxp,cyp,rad*1.25);g.addColorStop(0,'rgba(47,168,255,.35)');g.addColorStop(1,'rgba(47,168,255,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,rad*1.25,0,7);cx.fill();
+  const g2=cx.createRadialGradient(cxp-rad*.3,cyp-rad*.3,rad*.1,cxp,cyp,rad);g2.addColorStop(0,'rgba(20,60,140,.55)');g2.addColorStop(1,'rgba(2,14,45,.9)');
+  cx.fillStyle=g2;cx.beginPath();cx.arc(cxp,cyp,rad,0,7);cx.fill();
+  for(const p of GP){const q=rotX(rotY(p,ry),rx);if(q[2]<0)continue;const l=land(p);
+    cx.fillStyle=l?`rgba(120,200,255,${.35+.6*q[2]})`:`rgba(60,120,220,${.12*q[2]})`;
+    const s=l?2.4:1.4;cx.fillRect(cxp+q[0]*rad-s/2,cyp-q[1]*rad-s/2,s,s)}
+  // arcs
+  cx.lineWidth=2;
+  ARCS.forEach(([a,b,ph])=>{const A=HUBS[a],B=HUBS[b];const pts=[];
+    for(let i=0;i<=40;i++){const u=i/40;let p=slerp(A,B,u);const h=1+.22*Math.sin(Math.PI*u);p=[p[0]*h,p[1]*h,p[2]*h];pts.push(rotX(rotY(p,ry),rx))}
+    cx.strokeStyle='rgba(70,212,255,.35)';cx.beginPath();let first=true;
+    pts.forEach(q=>{if(q[2]<-.15){first=true;return}const X=cxp+q[0]*rad,Y=cyp-q[1]*rad;first?cx.moveTo(X,Y):cx.lineTo(X,Y);first=false});cx.stroke();
+    const u=((t*.45+ph)%1.6)/1.6;const k=Math.floor(u*40);const q=pts[k];
+    if(q&&q[2]>-.1){cx.fillStyle='#fff';cx.shadowColor='#46d4ff';cx.shadowBlur=16;cx.beginPath();cx.arc(cxp+q[0]*rad,cyp-q[1]*rad,3.5,0,7);cx.fill();cx.shadowBlur=0}});
+  HUBS.forEach(h=>{const q=rotX(rotY(h,ry),rx);if(q[2]<0)return;const X=cxp+q[0]*rad,Y=cyp-q[1]*rad;
+    cx.fillStyle='#46d4ff';cx.beginPath();cx.arc(X,Y,4,0,7);cx.fill();
+    const pr=(((t*1.2+h[0]*3)%1)+1)%1;cx.strokeStyle=`rgba(70,212,255,${1-pr})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(X,Y,4+pr*18,0,7);cx.stroke()});
+  cx.restore();
+}
+
+function drawWaves(t,alpha){ // light streaks like the portrait background
+  if(alpha<=0)return;cx.save();cx.globalCompositeOperation='lighter';
+  for(let k=0;k<2;k++){
+    for(let j=0;j<26;j++){cx.beginPath();
+      for(let x=-20;x<=1940;x+=20){const u=x/1920;
+        const y=(k?760:330)+Math.sin(u*5+t*.6+j*.06+k*2)*(90+j*3)+Math.sin(u*11-t*.4+j*.1)*18-(k?u*160:-u*120);
+        x<0?cx.moveTo(x,y):cx.lineTo(x,y)}
+      cx.strokeStyle=`rgba(${40+j*4},${130+j*3},255,${alpha*(j==13?.5:.07)})`;cx.lineWidth=j==13?2:1;cx.stroke()}}
+  cx.restore();
+}
+
+function drawAria(t,alpha){
+  if(alpha<=0)return;const X=960,Y=560;cx.save();cx.globalAlpha=alpha;
+  const pulse=1+.04*Math.sin(t*6);
+  let g=cx.createRadialGradient(X,Y,0,X,Y,260*pulse);g.addColorStop(0,'rgba(200,240,255,.95)');g.addColorStop(.18,'rgba(70,212,255,.85)');g.addColorStop(.45,'rgba(31,123,255,.3)');g.addColorStop(1,'rgba(31,123,255,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,260*pulse,0,7);cx.fill();
+  cx.lineCap='round';
+  for(let i=0;i<5;i++){const r=110+i*38,sp=(i%2?-1:1)*(.6+i*.15),seg=3+i;
+    cx.strokeStyle=`rgba(${120+i*20},${200},255,${.75-i*.11})`;cx.lineWidth=4-i*.5;
+    for(let s=0;s<seg;s++){const a0=t*sp+s*2*Math.PI/seg;cx.beginPath();cx.arc(X,Y,r,a0,a0+Math.PI/seg*1.2);cx.stroke()}}
+  // inflowing particles
+  for(let i=0;i<120;i++){const a=i*2.399,ph=((t*.35+i*.0137)%1);const r=520*(1-ph)+40;const px=X+Math.cos(a+ph*1.5)*r,py=Y+Math.sin(a+ph*1.5)*r*.75;
+    cx.fillStyle=`rgba(150,220,255,${ph*.9})`;cx.fillRect(px,py,2.5,2.5)}
+  // lines to verbs
+  [[430,360],[1490,360],[430,730],[1490,730]].forEach((p,i)=>{const on=lin(t,[12.3,13.2,14.0,14.9][i],[12.3,13.2,14.0,14.9][i]+.4);if(on<=0)return;
+    cx.strokeStyle=`rgba(70,212,255,${.5*on})`;cx.lineWidth=2;cx.setLineDash([6,8]);cx.lineDashOffset=-t*40;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+(p[0]-X)*on,Y+(p[1]-Y)*on);cx.stroke();cx.setLineDash([])});
+  cx.restore();
+}
+
+function drawBG(t){
+  const g=cx.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#000a24');g.addColorStop(1,'#001338');
+  cx.fillStyle=g;cx.fillRect(0,0,1920,1080);
+  // grid floor
+  cx.save();cx.strokeStyle='rgba(47,168,255,.07)';cx.lineWidth=1;
+  for(let i=-20;i<=20;i++){cx.beginPath();cx.moveTo(960+i*40,760);cx.lineTo(960+i*260,1080);cx.stroke()}
+  for(let j=0;j<10;j++){const y=760+Math.pow(((j+(t*.5)%1)/10),2)*320;cx.beginPath();cx.moveTo(0,y);cx.lineTo(1920,y);cx.stroke()}
+  cx.restore();
+  // particles network
+  const pts=P.map(p=>[((p.x+p.vx*t)%1920+1920)%1920,((p.y+p.vy*t)%1080+1080)%1080,p.r]);
+  cx.lineWidth=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],d=dx*dx+dy*dy;if(d<14000){cx.strokeStyle=`rgba(70,160,255,${.12*(1-d/14000)})`;cx.beginPath();cx.moveTo(pts[i][0],pts[i][1]);cx.lineTo(pts[j][0],pts[j][1]);cx.stroke()}}
+  pts.forEach(p=>{cx.fillStyle='rgba(140,200,255,.55)';cx.beginPath();cx.arc(p[0],p[1],p[2],0,7);cx.fill()});
+}
+
+function drawHUD(t,a){ // corner brackets + data ticker
+  if(a<=0)return;cx.save();cx.globalAlpha=a;cx.strokeStyle='rgba(124,200,255,.5)';cx.lineWidth=2;
+  [[40,40,1,1],[1880,40,-1,1],[40,1040,1,-1],[1880,1040,-1,-1]].forEach(([x,y,sx,sy])=>{cx.beginPath();cx.moveTo(x,y+sy*40);cx.lineTo(x,y);cx.lineTo(x+sx*40,y);cx.stroke()});
+  cx.fillStyle='rgba(124,200,255,.6)';cx.font='15px "DejaVu Sans Mono"';
+  cx.fillText('CHARVIK ONE // RESILIENCE OS',70,70);
+  const s=`T+${t.toFixed(2).padStart(6,'0')}  NODES ${(4096+Math.floor(t*37)).toLocaleString()}  STATUS NOMINAL`;
+  cx.textAlign='right';cx.fillText(s,1850,70);cx.restore();
+}
+
+/* ---------- main render ---------- */
+const LOGS=["› ingesting telemetry · 2.4M events/min","› correlating signals across 6 clouds","› recommendation ready · confidence 0.97","› automating runbook RB-114","› orchestrating recovery · 12 services"];
+window.render=function(t){
+  drawBG(t);
+  // S1 globe intro 0 - 6
+  const gA=win(t,0,6.0,1.2,.8);
+  const gScale=1+t*.03;
+  drawGlobe(t,gA,960,540+40,330*gScale);
+  drawWaves(t,win(t,5.2,9.2,.6,.8)*.9+win(t,35.9,44.5,.6,.1)*.7);
+  drawAria(t,win(t,8.6,16.2,.7,.6));
+  drawHUD(t,win(t,0.4,44,1,1));
+
+  // S1 text
+  $('s1').style.opacity=win(t,0,5.9,.1,.5);
+  const a1=eo(lin(t,1.05,1.9));$('h1a').style.opacity=a1;$('h1a').style.transform=`translateY(${(1-a1)*40}px) scale(${1+(1-a1)*.04})`;$('h1a').style.filter=`blur(${(1-a1)*12}px)`;
+  const a2=eo(lin(t,3.5,4.3));$('h1b').style.opacity=a2;$('h1b').style.transform=`translateY(${(1-a2)*30}px)`;$('h1b').style.letterSpacing=`${.15-a2*.15}em`;
+
+  // S2 Kishore + reveal
+  $('s2').style.opacity=win(t,5.5,9.0,.5,.6);
+  const pa=eo(lin(t,5.5,6.6));$('photo').style.transform=`translateX(${(1-pa)*-120}px) scale(${1.06-.06*pa+ (t-5.5)*.006})`;$('photo').style.opacity=pa;
+  const la=eo(lin(t,5.9,6.6));$('low2').style.opacity=la;$('low2').style.transform=`translateX(${(1-la)*-60}px)`;
+  const pr=eo(lin(t,6.1,6.8));$('pres').style.opacity=pr;$('pres').style.transform=`translateY(${(1-pr)*20}px)`;
+  const lg=lin(t,7.2,8.1);$('logo2').style.opacity=clamp(lg*3);$('logo2').style.transform=`scale(${1.12-.12*eo(lg)})`;$('logo2').style.filter=`blur(${(1-eo(lg))*10}px)`;markAnim('mark2',lin(t,7.25,8.4));
+  const tg=eo(lin(t,8.0,8.6));$('tag2').style.opacity=tg;
+
+  // S3 Aria
+  $('s3').style.opacity=win(t,8.7,16.1,.6,.5);
+  const at=eo(lin(t,8.9,9.8));$('ariaT').style.letterSpacing=`${.5-.38*at}em`;$('ariaT').style.opacity=at;
+  [12.3,13.2,14.0,14.9].forEach((v,i)=>{const e=eo(lin(t,v,v+.45));const el=$('v'+(i+1));el.style.opacity=e;el.style.transform=`translateX(${(i%2?1:-1)*(1-e)*50}px)`});
+  const li=Math.floor(clamp((t-10.2)/1.2,0,4.99));$('ariaLog').textContent=t>10.2?LOGS[li]+(Math.floor(t*3)%2?' _':''):'';
+
+  // S4 dashboard
+  const d4=win(t,15.6,30.6,.7,.5);$('s4').style.opacity=d4;
+  const de=eo(lin(t,15.6,16.5));$('dash').style.transform=`perspective(2000px) rotateX(${(1-de)*14}deg) scale(${.86+.14*de - Math.max(0,t-16.5)*.0012})`;
+  const sec=Math.floor(t-15.6);$('clock').textContent='09:41:'+String(Math.max(0,sec)).padStart(2,'0');
+  let active=-1;for(let i=0;i<8;i++)if(t>=MT[i]-.15)active=i;
+  for(let i=0;i<8;i++){$('mi'+i).className='mi'+(i==active?' on':'');$('ck'+i).style.opacity=(i<active)?1:0;
+    const w=$('w'+i);const e=win(t,MT[i]-.12,MT[i+1]-.12,.28,.14);w.style.opacity=e;w.style.transform=`translateY(${(1-eo(lin(t,MT[i]-.12,MT[i]+.25)))*30}px)`}
+  // widget dynamics
+  REG.forEach((r,i)=>$('rb'+i).style.width=(eo(lin(t,MT[0]+i*.08,MT[0]+.9+i*.08))*(92+i%3*3))+'%');
+  $('rscore').textContent=Math.round(99.99*eo(lin(t,MT[0],MT[0]+1.2))*100)/100+'%';
+  $('g1').setAttribute('stroke-dashoffset',754*(1-.92*eo(lin(t,MT[1],MT[1]+1.0))));
+  $('g2').setAttribute('stroke-dashoffset',754*(1-.85*eo(lin(t,MT[1]+.2,MT[1]+1.2))));
+  $('rep').style.width=(100*eo(lin(t,MT[1]+.1,MT[1]+1.3)))+'%';
+  BC.forEach((b,i)=>{const s=t>MT[2]+.15+i*.25;$('bc'+i).className='step'+(s?' done':'');$('bc'+i).style.opacity=s?1:.25});
+  MIM.forEach((b,i)=>{const s=t>MT[3]+.1+i*.33;$('mm'+i).className='step'+(s?' done':'');$('mm'+i).style.opacity=s?1:.25});
+  drawHeal(t);HS.forEach((b,i)=>{const s=t>MT[4]+.15+i*.35;$('hs'+i).className='step'+(s?' done':'');$('hs'+i).style.opacity=s?1:.25});
+  let tot=0;PIPE.forEach((p,i)=>{const e=lin(t,MT[5]+.1+i*.28,MT[5]+.4+i*.28);tot+=e;$('pb'+i).style.width=e*100+'%';$('pp'+i).style.borderColor=e>=1?'rgba(95,240,178,.6)':'rgba(120,190,255,.18)'});
+  $('pipePct').textContent=Math.round(tot/5*100)+'%';
+  const sp=eo(lin(t,MT[6],MT[6]+1.2));$('g3').setAttribute('stroke-dashoffset',754*(1-sp));$('simPct').textContent=Math.round(sp*100)+'%';
+  SIM.forEach((s,i)=>{$('ss'+i).style.opacity=eo(lin(t,MT[6]+.3+i*.25,MT[6]+.6+i*.25))});
+  BIA.forEach((b,i)=>$('bb'+i).style.width=(b[1]*eo(lin(t,MT[7]+i*.12,MT[7]+.8+i*.12)))+'%');
+  {const K=[[15.9,1150,820]];const W=[[1150,560],[1050,640],[1100,520],[1300,470],[900,560],[1200,560],[880,620],[1200,600]];
+   for(let i=0;i<8;i++){const sy=227+i*82;K.push([MT[i]-.3,360,sy]);K.push([MT[i]-.12,360,sy]);K.push([Math.min(MT[i]+.9,MT[i+1]-.75),W[i][0],W[i][1]])}
+   let x=K[0][1],y=K[0][2];for(let k=0;k<K.length-1;k++){if(t>=K[k][0]&&t<K[k+1][0]){const u=eio(lin(t,K[k][0],K[k+1][0]));x=K[k][1]+(K[k+1][1]-K[k][1])*u;y=K[k][2]+(K[k+1][2]-K[k][2])*u}else if(t>=K[k+1][0]){x=K[k+1][1];y=K[k+1][2]}}
+   $('cur').style.transform=`translate(${x-6}px,${y-4}px)`;$('cur').style.opacity=eo(lin(t,16.0,16.4));
+   let rp=0,rx=0,ry=0;for(let i=0;i<8;i++){const c=MT[i]-.2;if(t>=c&&t<c+.5){rp=(t-c)/.5;rx=360;ry=227+i*82}}
+   $('rip').style.opacity=rp?(1-rp):0;$('rip').style.transform=`translate(${rx-40}px,${ry-40}px) scale(${.3+rp})`;}
+  const pp=eo(lin(t,16.3,17.0));$('pip').style.opacity=pp;$('pip').style.transform=`translateY(${(1-pp)*40}px)`;
+
+  // S5 unified
+  $('s5').style.opacity=win(t,30.3,36.15,.5,.25);
+  MODS.forEach((m,i)=>{const e=eo(lin(t,30.4+i*.07,30.8+i*.07));$('m5'+i).style.opacity=e;$('m5'+i).style.transform=`translateY(${(1-e)*-30}px)`});
+  [31.25,32.45,33.65,34.8].forEach((v,i)=>{const e=eo(lin(t,v,v+.45));const el=$('lb'+i);el.style.opacity=.15+.85*e;el.style.transform=`translateX(${(1-e)*60}px)`;
+    el.style.boxShadow=e>0?`0 0 ${40*e}px rgba(47,168,255,${.45*e})`:'none'});
+
+  // S6 finale
+  $('s6').style.opacity=win(t,36.1,44.2,.15,1.1);
+  const fe=lin(t,36.15,37.0);$('fin').style.transform=`scale(${1.25-.25*eo(fe)+ Math.max(0,t-37)*.004})`;$('fin').style.filter=`blur(${(1-eo(fe))*14}px)`;markAnim('mark6',lin(t,36.2,37.3));
+  const ta=eo(lin(t,37.5,38.1));$('t6a').style.opacity=ta;$('t6a').style.transform=`translateY(${(1-ta)*30}px)`;
+  const tb=eo(lin(t,38.95,39.6));$('t6b').style.opacity=tb;$('t6b').style.transform=`translateY(${(1-tb)*30}px)`;
+  const ca=eo(lin(t,40.3,41.1));$('cta').style.opacity=ca;$('cta').style.transform=`translateY(${(1-ca)*40}px)`;
+
+  // flashes on hits
+  const fl=Math.max(Math.exp(-Math.max(0,t-7.35)*7)*(t>=7.35?1:0),Math.exp(-Math.max(0,t-36.2)*6)*(t>=36.2?1:0));
+  $('flash').style.opacity=fl*.75;
+  // letterbox bars + final fade
+  const bc=$('bars').getContext('2d');bc.clearRect(0,0,1920,1080);
+  const fo=clamp(lin(t,43.0,44.0))+ (1-clamp(lin(t,0,.8)));bc.fillStyle=`rgba(0,0,0,${clamp(fo)})`;bc.fillRect(0,0,1920,1080);
+};
+window.render(0);
+</script>
+</body></html>
