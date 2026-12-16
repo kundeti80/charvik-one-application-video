@@ -25,6 +25,28 @@ All are H.264 + AAC, 30 fps, mastered to about −14 LUFS.
 > values, not real product metrics. The "Charvik One" wordmark styling is a
 > composition of the Charvik symbol with "Charvik" in white and "One" in orange.
 
+## Presentation
+
+`presentation/Charvik_One_Showcase.pptx` is a 14-slide sales deck in the same
+brand, with speaker notes on every slide. It runs: title, the challenge, meet
+Charvik One, Aria, the eight capabilities, the resilience lifecycle, one slide
+per stage (Prepare, Protect, Respond, Recover), the shared foundation, before
+and after, next steps, and a closing slide.
+
+The product screenshots in the deck are captured from the video's dashboard
+composition, so they carry the same illustrative sample data. Each one is
+captioned "Illustrative product view · sample data".
+
+To rebuild it (needs the PowerPoint skill's `apply_theme.js`, found through
+`PPTX_SKILL_DIR`):
+
+```bash
+cd composition && python3 theme.py && cd ../presentation
+npm install
+node make_assets.js        # backgrounds + screenshots into presentation/assets
+PPTX_SKILL_DIR=/path/to/pptx-skill NODE_PATH=$PWD/node_modules node build_deck.js
+```
+
 ## How it is made
 
 Everything is generated from code, with no video editor:
